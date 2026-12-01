@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "visio": {
+      "command": "dnx",
+      "args": [
+        "Microsoft.Visio.Mcp@1.0.0-preview.60663490",
+        "--yes",
+        "--source",
+        "https://api.nuget.org/v3/index.json"
+      ],
+      "env": {
+        "DOTNET_NOLOGO": "1"
+      },
+      "env_vars": [
+        "PATH",
+        "USERPROFILE",
+        "LOCALAPPDATA",
+        "APPDATA",
+        "TEMP",
+        "TMP",
+        "VISIO_MCP_ROOT"
+      ],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 120
+    }
+  }
+}

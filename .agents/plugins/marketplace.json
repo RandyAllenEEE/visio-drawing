@@ -1,0 +1,20 @@
+{
+  "name": "visio-drawing",
+  "interface": {
+    "displayName": "Visio Drawing"
+  },
+  "plugins": [
+    {
+      "name": "visio",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
