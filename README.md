@@ -29,3 +29,11 @@ Refresh a Git subscription with `codex plugin marketplace upgrade visio-drawing`
 The plugin manifest registers one local server and the MCP configuration pins the official package version. A plugin update can advance the pin after startup and drawing checks pass. [Official Visio MCP package](https://www.nuget.org/packages/Microsoft.Visio.Mcp)
 
 Repository materials are released under the [MIT License](LICENSE). Microsoft's Visio application and NuGet package have their own terms. See [Acknowledgements](ACKNOWLEDGEMENTS.md) for the workflow references.
+
+## Acknowledgements
+
+- [Visiomaster](https://github.com/Rss3208/Visiomaster) informed the separate topology and rendered-preview checks, including comparison by affected region.
+- [codex-visio-paper-figure-skill](https://github.com/pengjunchi0/codex-visio-paper-figure-skill) informed page and panel coordinate handling and capturing a baseline before a visual edit.
+- [draw.io MCP](https://github.com/jgraph/drawio-mcp) informed the short, operation-based workflow around native editable documents and distinct exports.
+- [deermiya/visio-skill](https://github.com/deermiya/visio-skill) informed the attached-connector behavior checked through the official Visio MCP.
+- The plugin icon adapts the [Fluent UI Flowchart glyph](https://github.com/microsoft/fluentui-system-icons/blob/a3de63245b4fa49c30e20d9838593a105affe774/assets/Flowchart/SVG/ic_fluent_flowchart_24_regular.svg) by Microsoft Corporation. [MIT notice](assets/FLUENT-UI-LICENSE.txt).

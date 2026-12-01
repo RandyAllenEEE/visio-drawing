@@ -16,6 +16,8 @@
     "capabilities": [
       "Interactive",
       "Write"
-    ]
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   }
 }

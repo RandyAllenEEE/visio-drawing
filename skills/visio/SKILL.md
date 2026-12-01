@@ -9,26 +9,27 @@ Use the drawing content, relationships, and layout supplied by the caller. Use n
 
 ## Bind the task to a drawing
 
-- Use the tools exposed by the plugin's Microsoft Visio Desktop MCP server. If unavailable, check for a licensed desktop Visio installation, the .NET 10 SDK and `dnx` on the Codex host's PATH, and a shared signed-in Windows session. Use the [Microsoft setup guide](https://support.microsoft.com/en-us/visio/visio-desktop-mcp/set-up-visio-desktop-mcp) for startup diagnosis.
-- Identify the exact source or destination and pages. Use `manage_document` to open the intended existing drawing or create a new one. Keep the returned `diagramId` for that open drawing. After reopening, use the ID returned by that open call.
-- For edits that preserve the source, work on an authorized copy. For inspection, scope `read_diagram` to the requested page or objects. If the read returns an artifact and a continuation offset, retrieve the outstanding chunks before treating that scope as complete. The read reflects unsaved edits.
+- Use the tools exposed by the plugin's Microsoft Visio Desktop MCP server. If unavailable, check for licensed desktop Visio, the .NET 10 SDK and `dnx` on the Codex host's PATH, and a shared signed-in Windows session. [Microsoft setup guide](https://support.microsoft.com/en-us/visio/visio-desktop-mcp/set-up-visio-desktop-mcp)
+- Open or create the intended document with `manage_document` and keep its returned `diagramId`. Use `getActivePage` only for a request about the current page. For an existing drawing, confirm the selected page and work on an authorized copy when preserving the source.
+- Scope `read_diagram` to the requested pages or objects. For a page baseline, use `target.kind="pages"` with `target.pages` and request geometry or formatting when it affects the work. Follow any returned `nextChunkOffset` before treating that scope as complete. Rebind the document and read IDs again after reopening.
 
 ## Create a page
 
-1. Look up the needed masters with `content_search`. Copy the matched result's masterId into NameU and use its matching path if you supply StencilPath. Confirm exact masters for any requested template or icon.
-2. Read `get_visual_model_schema` before building the request. Pass `create_diagram` the JSON-encoded Visual Model for the selected page. Give objects stable IDs and express directed connections and container membership with `Relationships.Connects` and `Relationships.Contains`.
-3. Use explicit position and size when the caller specifies them. Geometry uses inches. Set `autoLayout` to `off` and `finish` to `false` to preserve deliberately specified geometry and typography. Use a native connector for a relationship that should follow its shapes during editing.
+1. Resolve the intended masters with `content_search`. Copy the selected `masterId` into `NameU` and, when supplying `StencilPath`, use the `path` from that same result.
+2. Read `get_visual_model_schema`. Match the supplied list of objects, directed relationships, and container members to stable IDs. Pass the JSON-encoded Visual Model to `create_diagram` on the selected page. Use `Relationships.Connects` for attached connectors and `Relationships.Contains` for native membership.
+3. Use explicit geometry with `autoLayout="off"` and `finish=false` for supplied layouts. For multiple specified panels, read [placing within panels](references/operations.md#place-within-supplied-panels) to convert local coordinates into page inches.
 
 ## Edit an existing page
 
-1. Read the objects and connections in scope. Use the stable shape and connector IDs returned by the server. If a label matches several shapes, resolve it by page, context, and neighboring connections before editing.
-2. Submit only the needed `update_diagram` operations. When inserting a matching module, `addNode.styleFrom` can inherit the size and style fields left unset from a peer on the same page. Update an existing edge in place when its endpoints, text, or style are the intended change.
-3. Inspect the action results and read back the edited area and affected neighbors. After a partial failure or timeout, read the actual drawing before retrying any operations. Unsupported nested fields can be ignored by the server. For a particular named connection point or fixed connector bend, check the live schema and report any detail it cannot express or verify.
+1. Read the target and affected neighbors before changing them. Use the returned stable shape and connector IDs. For ambiguous labels, resolve identity through the page and neighboring connections.
+2. Patch only requested fields with `update_diagram`. Keep layout and formatting at their baseline values unless the request changes them. For an inline insertion, reconnect, or other dependent batch, read [local edit sequence](references/operations.md#apply-a-dependent-local-edit).
+3. Inspect the action results and real drawing state before retrying a failed or timed-out batch. For named connection points or prescribed connector bends, check the live schema and report any detail it cannot express or verify.
 
 ## Verify and deliver
 
-- Compare text, edge direction and endpoints, container membership, and relevant untouched geometry with the source or agreed changes. Use `validate_diagram` to check visual defects and review which checks ran. Inspect a rendered preview when layout or editability is part of the deliverable.
-- Save explicitly with `manage_document`, using the authorized path. Export the requested pages and formats separately, using unused paths or explicit overwrite authorization. Check output files and use the returned paths in the handoff.
-- When proving saved editability, reopen the saved file and check its native objects and connections. Report the edited pages, checks performed, and any unresolved or unverified details.
+- **Structure.** Compare actual objects, edge endpoints and direction, and container members with the stated requirements. When a connector should attach at both ends, confirm `glueStatus="both"` in readback. Compare affected neighbors with the baseline after local edits.
+- **Appearance.** Run `validate_diagram` on the intended pages, inspect its coverage and findings, and review the exported preview for visually sensitive edits. For multi-panel work, compare each affected region with its baseline.
+- Save explicitly with `manage_document` to the authorized path. Export requested pages and formats separately. Set `overwrite=false` for exports unless replacement is authorized. Verify the output files and report their returned paths.
+- For a deliverable that must remain editable after save, reopen the file and verify its native objects and connections. Report the pages changed, checks performed, and unresolved details.
 
 [Official tool reference](https://microsoft.github.io/Visio-Desktop-MCP-Server/tools/) · [Visual Model](https://microsoft.github.io/Visio-Desktop-MCP-Server/tools/visual-model/)
