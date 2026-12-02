@@ -1,6 +1,6 @@
 ---
 name: visio
-description: Create, inspect, make targeted edits to, validate, save, or export native Microsoft Visio .vsdx drawings on Windows using Visio Desktop MCP. Use for requests to work on Visio pages, masters, shapes, connectors, or containers.
+description: Create, inspect, edit, validate, save, and export native Microsoft Visio drawings on Windows. Use for Visio pages, shapes, connectors, containers, custom .vssx stencils, and master maintenance.
 ---
 
 # Visio Drawing
@@ -13,6 +13,10 @@ Use the drawing content, relationships, and layout supplied by the caller. Use n
 - Open or create the intended document with `manage_document` and keep its returned `diagramId`. Use `getActivePage` only for a request about the current page. For an existing drawing, confirm the selected page and work on an authorized copy when preserving the source.
 - Scope `read_diagram` to the requested pages or objects. For a page baseline, use `target.kind="pages"` with `target.pages` and request geometry or formatting when it affects the work. Follow any returned `nextChunkOffset` before treating that scope as complete. Rebind the document and read IDs again after reopening.
 
+## Choose MCP or COM
+
+Use the plugin's official MCP for ordinary drawing work, page edits, placing existing masters, and exports. Read [COM operations](references/com-operations.md) for creating or updating `.vssx` stencils, extracting or regrouping shapes for a master, changing a master's ShapeSheet, and exact port glue when the live MCP schema cannot express or verify it. Use COM read-only when only the port needs verification.
+
 ## Create a page
 
 1. Resolve the intended masters with `content_search`. Copy the selected `masterId` into `NameU` and, when supplying `StencilPath`, use the `path` from that same result.
@@ -23,7 +27,7 @@ Use the drawing content, relationships, and layout supplied by the caller. Use n
 
 1. Read the target and affected neighbors before changing them. Use the returned stable shape and connector IDs. For ambiguous labels, resolve identity through the page and neighboring connections.
 2. Patch only requested fields with `update_diagram`. Keep layout and formatting at their baseline values unless the request changes them. For an inline insertion, reconnect, or other dependent batch, read [local edit sequence](references/operations.md#apply-a-dependent-local-edit).
-3. Inspect the action results and real drawing state before retrying a failed or timed-out batch. For named connection points or prescribed connector bends, check the live schema and report any detail it cannot express or verify.
+3. Inspect the action results and real drawing state before retrying a failed or timed-out batch. For named connection points, check the live schema and use the COM guidance when exact glue needs a write or verification. For prescribed connector bends, report any detail the tools cannot express or verify.
 
 ## Verify and deliver
 
