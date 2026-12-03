@@ -17,11 +17,15 @@ Use the drawing content, relationships, and layout supplied by the caller. Use n
 
 Use the plugin's official MCP for ordinary drawing work, page edits, placing existing masters, and exports. Read [COM operations](references/com-operations.md) for creating or updating `.vssx` stencils, extracting or regrouping shapes for a master, changing a master's ShapeSheet, and exact port glue when the live MCP schema cannot express or verify it. Use COM read-only when only the port needs verification.
 
+## Place and size shapes
+
+When placement or size is open to choice, prefer values that are easy to reuse and edit in the drawing’s units. Reuse alignment coordinates and peer dimensions where they fit. Keep existing or more precise values when they give a better layout or preserve proportions, spacing, or port alignment.
+
 ## Create a page
 
 1. Resolve the intended masters with `content_search`. Copy the selected `masterId` into `NameU` and, when supplying `StencilPath`, use the `path` from that same result.
-2. Read `get_visual_model_schema`. Match the supplied list of objects, directed relationships, and container members to stable IDs. Pass the JSON-encoded Visual Model to `create_diagram` on the selected page. Use `Relationships.Connects` for attached connectors and `Relationships.Contains` for native membership.
-3. Use explicit geometry with `autoLayout="off"` and `finish=false` for supplied layouts. For multiple specified panels, read [placing within panels](references/operations.md#place-within-supplied-panels) to convert local coordinates into page inches.
+2. Read `get_visual_model_schema`. Set placement and size before assembling the Visual Model. For multiple specified panels, read [placing within panels](references/operations.md#place-within-supplied-panels) to convert local coordinates into page inches. Match the supplied objects, directed relationships, and container members to stable IDs. Use `Relationships.Connects` for attached connectors and `Relationships.Contains` for native membership.
+3. Pass the JSON-encoded Visual Model to `create_diagram` on the selected page. For an explicitly specified layout, pass `autoLayout="off"` and `finish=false` with the same call.
 
 ## Edit an existing page
 
