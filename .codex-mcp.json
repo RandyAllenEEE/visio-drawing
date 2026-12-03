@@ -1,13 +1,17 @@
 {
   "mcpServers": {
     "visio": {
-      "command": "dnx",
+      "command": "cmd.exe",
       "args": [
+        "/d",
+        "/c",
+        "scripts\\start-visio-mcp.cmd",
         "Microsoft.Visio.Mcp@1.0.0-preview.60663490",
         "--yes",
         "--source",
         "https://api.nuget.org/v3/index.json"
       ],
+      "cwd": ".",
       "env": {
         "DOTNET_NOLOGO": "1"
       },
@@ -16,6 +20,8 @@
         "USERPROFILE",
         "LOCALAPPDATA",
         "APPDATA",
+        "ProgramFiles",
+        "DOTNET_ROOT",
         "TEMP",
         "TMP",
         "VISIO_MCP_ROOT"

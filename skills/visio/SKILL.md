@@ -9,7 +9,7 @@ Use the drawing content, relationships, and layout supplied by the caller. Use n
 
 ## Bind the task to a drawing
 
-- Use the tools exposed by the plugin's Microsoft Visio Desktop MCP server. If unavailable, check for licensed desktop Visio, the .NET 10 SDK and `dnx` on the Codex host's PATH, and a shared signed-in Windows session. [Microsoft setup guide](https://support.microsoft.com/en-us/visio/visio-desktop-mcp/set-up-visio-desktop-mcp)
+- Use the tools exposed by the plugin's Microsoft Visio Desktop MCP server. If unavailable, check for licensed desktop Visio, a compatible .NET 10 SDK identified by the [plugin launcher](../../README.md#prerequisites), and a shared signed-in Windows session. [Microsoft setup guide](https://support.microsoft.com/en-us/visio/visio-desktop-mcp/set-up-visio-desktop-mcp)
 - Open or create the intended document with `manage_document` and keep its returned `diagramId`. Use `getActivePage` only for a request about the current page. For an existing drawing, confirm the selected page and work on an authorized copy when preserving the source.
 - Scope `read_diagram` to the requested pages or objects. For a page baseline, use `target.kind="pages"` with `target.pages` and request geometry or formatting when it affects the work. Follow any returned `nextChunkOffset` before treating that scope as complete. Rebind the document and read IDs again after reopening.
 

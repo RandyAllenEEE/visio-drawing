@@ -4,7 +4,7 @@ A Windows Codex plugin for creating, inspecting, editing, and exporting native V
 
 ## Prerequisites
 
-Use a licensed Visio desktop app and the .NET 10 SDK, version 10.0.100 or later. Confirm `dnx` is on the PATH that Codex sees. Run Codex and Visio in the same signed-in Windows session. The first MCP startup needs access to the official NuGet package. [Microsoft setup instructions](https://support.microsoft.com/en-us/visio/visio-desktop-mcp/set-up-visio-desktop-mcp)
+Use a licensed Visio desktop app and the .NET 10 SDK, version 10.0.100 or later. The bundled Windows launcher finds a compatible SDK in the usual user and system locations or on PATH. Set DOTNET_ROOT to the SDK installation directory for a custom location. Run Codex and Visio in the same signed-in Windows session. The first MCP startup needs access to the official NuGet package. [Microsoft setup instructions](https://support.microsoft.com/en-us/visio/visio-desktop-mcp/set-up-visio-desktop-mcp)
 
 ## Install from Git
 

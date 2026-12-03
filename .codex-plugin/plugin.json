@@ -1,6 +1,6 @@
 {
   "name": "visio",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Create, inspect, edit, and export native Visio drawings with Microsoft's desktop MCP on Windows.",
   "author": {
     "name": "RandyAllenEEE"
